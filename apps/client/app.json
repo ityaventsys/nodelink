@@ -1,0 +1,105 @@
+{
+  "expo": {
+    "name": "NodeLink",
+    "slug": "nodelink-client",
+    "version": "1.1.0",
+    "newArchEnabled": false,
+    "orientation": "portrait",
+    "scheme": "nodelink-client",
+    "userInterfaceStyle": "light",
+    "icon": "./assets/icon.png",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "ng.nodelink.client",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "NodeLink uses your location to find the nearest service node for pickup.",
+        "UIBackgroundModes": [
+          "audio",
+          "audio"
+        ]
+      },
+      "bitcode": false
+    },
+    "android": {
+      "package": "ng.nodelink.client",
+      "googleServicesFile": "./google-services.json",
+      "permissions": [
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.CAMERA",
+        "android.permission.MODIFY_AUDIO_SETTINGS",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.USE_FULL_SCREEN_INTENT",
+        "android.permission.WAKE_LOCK",
+        "android.permission.ACCESS_NETWORK_STATE",
+        "android.permission.INTERNET",
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.BLUETOOTH",
+        "android.permission.BIND_TELECOM_CONNECTION_SERVICE",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.READ_PHONE_STATE",
+        "android.permission.CALL_PHONE"
+      ],
+      "blockedPermissions": [
+        "android.permission.READ_CALL_LOG",
+        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
+      ],
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon-padded.png",
+        "backgroundColor": "#F5F5F5"
+      }
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "NodeLink uses your microphone for voice notes in chat and voice calls with your rider."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "NodeLink needs access to your photos so you can attach images in chat, or add a photo of a parcel when you book.",
+          "cameraPermission": "NodeLink uses your camera so you can take a photo to send in chat, or of a parcel when you book."
+        }
+      ],
+      [
+        "@config-plugins/react-native-webrtc",
+        {
+          "cameraPermission": false,
+          "microphonePermission": false
+        }
+      ],
+      "@react-native-firebase/app",
+      "@config-plugins/react-native-callkeep",
+      "./plugins/withNotifeeAndroidMavenRepo",
+      "./plugins/withFullscreenCallIntent",
+      "./plugins/withRiderArrivedSound",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/adaptive-icon-padded.png",
+          "imageWidth": 200,
+          "backgroundColor": "#FFFFFF"
+        }
+      ],
+      "expo-web-browser"
+    ],
+    "extra": {
+      "router": {},
+      "eas": {
+        "projectId": "9789291e-4724-40a4-a23c-fbfcf7ebcc8e"
+      }
+    },
+    "owner": "nodelink-global-service",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/9789291e-4724-40a4-a23c-fbfcf7ebcc8e"
+    }
+  }
+}

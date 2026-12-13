@@ -6,6 +6,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { colors, radius, elevation, typography } from '../../lib/theme';
 import Button from '../../components/Button';
 import { acceptPolicy } from '../../lib/policyGate';
+import { HOME_ROUTE } from '../../lib/homeRoute';
 import { LIABILITY_CAP_FLOOR_NAIRA, LIABILITY_CAP_FEE_MULTIPLIER, formatNaira } from '../../lib/packageValue';
 
 const SECTIONS = [
@@ -107,7 +108,7 @@ export default function PolicyScreen() {
     setSaving(true);
     await acceptPolicy();
     setSaving(false);
-    router.replace('/(main)');
+    router.replace(HOME_ROUTE);
   }
 
   return (

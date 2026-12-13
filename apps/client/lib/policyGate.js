@@ -1,5 +1,6 @@
 import * as SecureStore from 'expo-secure-store';
 import { supabase } from './supabaseClient';
+import { HOME_ROUTE } from './homeRoute';
 
 // Bump this whenever NodeLink_Customer_Risk_Policy.pdf changes — re-prompts
 // every customer, even ones who already accepted an earlier version.
@@ -105,5 +106,5 @@ export async function forgetPolicyAcceptance() {
  */
 export async function resolvePostAuthRoute() {
   const accepted = await hasAcceptedPolicy();
-  return accepted ? '/(main)' : '/(auth)/policy';
+  return accepted ? HOME_ROUTE : '/(auth)/policy';
 }
